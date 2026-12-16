@@ -29,11 +29,16 @@ async function cercaTemperatura(lat, lon) {
   const risposta = await fetch(url)
   const dati = await risposta.json()
   return dati.current_weather.temperature
+
 }
 
 form.addEventListener('submit', async (evento) => {
   evento.preventDefault()
+  risultato.textContent = "Ricerca in corso... "
+
+
   const citta = await cercaCitta(input.value.trim())
-  risultato.textContent = `${citta.nome}: LAT ${citta.lat}, LONG ${citta.lon}`
+  const temperatura = await cercaTemperatura(citta.lat, citta.lon)
+  risultato.textContent = `A ${citta.nome}: LAT ${citta.lat}, LONG ${citta.lon} ci sono ${temperatura} gradi`
 })
  
