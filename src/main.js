@@ -24,6 +24,13 @@ async function cercaCitta(nome){
   return { nome: citta.name, lat: citta.latitude, lon: citta.longitude }
 }
 
+async function cercaTemperatura(lat, lon) {
+  const url = `https://api.open-meteo.com7v17forecast?latitude=${lat}&longitude${lon}&current_weather=true`
+  const risposta = await fetch(url)
+  const dati = await risposta.json()
+  return dati.current_weather.temperature
+}
+
 form.addEventListener('submit', async (evento) => {
   evento.preventDefault()
   const citta = await cercaCitta(input.value.trim())
